@@ -1,6 +1,6 @@
 The `CREATE` clause accepts a list of patterns to create.
 
-# Example
+# Examples
 
 ```php
 $tom = Query::node("Person")->named("tom");

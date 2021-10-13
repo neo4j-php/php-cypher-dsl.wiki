@@ -2,7 +2,7 @@ The examples below are written in PHP 7.4. The examples below are copies of the 
 
 To match and return all movies, build your statement like this:
 
-```
+```php
 $m = Query::variable("m");
 $movie = Query::node("Movie")->named($m);
 
@@ -16,7 +16,7 @@ $this->assertSame("MATCH (m:Movie) RETURN m", $statement);
 
 To find the actor named "Tom Hanks":
 
-```
+```php
 $tom = Query::variable("tom");
 $tomHanks = Query::node()->named($tom)->withProperties([
 	"name" => Query::literal("Tom Hanks")
@@ -32,7 +32,7 @@ $this->assertSame("MATCH (tom {name: 'Tom Hanks'}) RETURN tom", $statement);
 
 To find 10 people:
 
-```
+```php
 $people = Query::variable("people");
 $person = Query::node("Person")->named($people);
 
@@ -48,7 +48,7 @@ $this->assertSame("MATCH (people:Person) RETURN people.name LIMIT 10", $statemen
 
 To find movies released in the 1990s:
 
-```
+```php
 $nineties = Query::variable("nineties");
 $released = $nineties->property("released");
 $movie = Query::node("Movie")->named($nineties);
@@ -65,7 +65,7 @@ $this->assertSame("MATCH (nineties:Movie) WHERE ((nineties.released >= 1990) AND
 
 To list all Tom Hanks movies:
 
-```
+```php
 $tom = Query::variable("tom");
 $person = Query::node("Person")->withProperties([
 	"name" => Query::literal("Tom Hanks")
@@ -84,7 +84,7 @@ $this->assertSame("MATCH (tom:Person {name: 'Tom Hanks'})-[:`ACTED_IN`]->(tomHan
 
 To find out who directed "Cloud Atlas":
 
-```
+```php
 $cloudAtlas = Query::variable("cloudAtlas");
 $cloudAtlasNode = Query::node()
 	->named($cloudAtlas)
@@ -103,7 +103,7 @@ $this->assertSame("MATCH (cloudAtlas {title: 'Cloud Atlas'})<-[:DIRECTED]-(direc
 
 To find Tom Hanks' co-actors:
 
-```
+```php
 $tom = Query::variable("tom");
 $tomNode = Query::node("Person")->withProperties([
 	"name" => Query::literal("Tom Hanks")

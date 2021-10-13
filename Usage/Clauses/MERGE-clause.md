@@ -2,7 +2,7 @@ The `MERGE` accepts a pattern to merge, and optionally a clause to execute when 
 
 # Examples
 
-```
+```php
 $a = Query::node("a");
 
 $statement = Query::new()

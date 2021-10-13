@@ -2,7 +2,7 @@ The `RETURN` clause accepts a set of expressions to return, as well as whether o
 
 # Examples
 
-```
+```php
 $a = Query::variable("a");
 $b = Query::variable("b");
 

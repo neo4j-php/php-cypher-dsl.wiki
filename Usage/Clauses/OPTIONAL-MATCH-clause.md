@@ -2,7 +2,7 @@ The `OPTIONAL MATCH` clause accepts a list of patterns to (optionally) match on.
 
 # Examples
 
-```
+```php
 $a = Query::node("a");
 $b = Query::node("b");
 

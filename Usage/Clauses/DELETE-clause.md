@@ -2,7 +2,7 @@ The `DELETE` clause accepts a list of nodes to be deleted
 
 # Examples
 
-```
+```php
 $tom = Query::node("Person")->named("tom");
 
 $statement = Query::new()
@@ -12,7 +12,7 @@ $statement = Query::new()
 $this->assertSame("DELETE (tom:Person)", $statement);
 ```
 
-```
+```php
 $tom = Query::node("Person")->named("tom");
 
 $statement = Query::new()

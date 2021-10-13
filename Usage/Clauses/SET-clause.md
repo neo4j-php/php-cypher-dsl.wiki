@@ -2,7 +2,7 @@ The `SET` clause accepts a set of expressions to set.
 
 # Examples
 
-```
+```php
 $a = Query::variable("a");
 $b = Query::variable("b");
 

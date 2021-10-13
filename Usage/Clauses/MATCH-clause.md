@@ -2,7 +2,7 @@ The `MATCH` clause accepts a list of patterns to match on.
 
 # Examples
 
-```
+```php
 $a = Query::node("a");
 $b = Query::node("b");
 $c = Query::node("c");

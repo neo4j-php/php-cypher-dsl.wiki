@@ -23,3 +23,16 @@ $expression = $name->notEquals(Query::literal("Tom Hanks"));
 
 $this->assertSame("(actor.name <> 'Tom Hanks')", $expression->toQuery());
 ```
+
+# Raw expressions
+
+It is possible to use raw text in an expression.
+
+```php
+$nineties = Query::variable("nineties");
+$released = $nineties->property("released");
+
+$expression = $released->gte(Query::literal(1990))->and(Query::rawExpression("(nineties IS NOT NULL)"));
+
+$this->assertSame("((nineties.released >= 1990) AND (nineties IS NOT NULL))", $expression->toQuery());
+```

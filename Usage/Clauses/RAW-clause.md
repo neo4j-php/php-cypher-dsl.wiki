@@ -1,4 +1,4 @@
-The `RAW` clause is a pseudo-class that accepts a clause name and a clause subject.
+The `RAW` clause is a pseudo-clause that accepts a clause name and a clause subject.
 
 # Examples
 

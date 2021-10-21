@@ -16,4 +16,4 @@ Currently, `php-cypher-dsl` supports the following clauses:
 
 ## Raw clauses
 
-See [this page](Usage/Clauses/RAW clause) on documentation on how to use raw clauses.
+See [this page](Usage/Clauses/RAW clause) for documentation on how to use raw clauses.

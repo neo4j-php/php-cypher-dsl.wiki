@@ -24,5 +24,4 @@ This manual is written for people interested in creating Cypher queries via PHP.
     1. [Functions](Usage/Functions)
     1. [Literals](Usage/Literals)
     1. [Parameters](Usage/Parameters)
-    1. [Raw expressions](Usage/Raw expressions)
 1. [Examples](Examples)

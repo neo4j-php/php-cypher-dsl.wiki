@@ -13,3 +13,7 @@ Currently, `php-cypher-dsl` supports the following clauses:
 - [SET](Usage/Clauses/SET clause)
 - [WHERE](Usage/Clauses/WHERE clause)
 - [WITH](Usage/Clauses/WITH clause)
+
+## Raw clauses
+
+See [this page](Usage/Clauses/RAW clause) on documentation on how to use raw clauses.

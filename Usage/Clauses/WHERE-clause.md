@@ -21,4 +21,6 @@ $expression = $exists->and($variable->gte(Query::literal(10)));
 $statement = Query::new()
 	->where($expression)
 	->build();
+
+$this->assertSame("WHERE ((EXISTS { MATCH (n) }) AND (n >= 10))", $statement);
 ```

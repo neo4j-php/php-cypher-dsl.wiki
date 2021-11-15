@@ -11,3 +11,14 @@ $statement = Query::new()
 
 $this->assertSame("WHERE (n >= 10)", $statement);
 ```
+
+```
+$variable = Query::variable("n");
+
+$exists = new Exists((new MatchClause())->addPattern(Query::node()->named($variable)));
+$expression = $exists->and($variable->gte(Query::literal(10)));
+
+$statement = Query::new()
+	->where($expression)
+	->build();
+```

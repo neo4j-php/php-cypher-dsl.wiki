@@ -1,6 +1,6 @@
 You can use parameters as placeholders for values to be supplied at execution time. You can use parameters with the Cypher DSL like so:
 
-```
+```php
 $parameter = Query::parameter("foobar");
 ```
 
@@ -24,5 +24,5 @@ $statement = Query::new()
 	->returning($directors->property("name"))
 	->build();
 
-$this->assertSame("MATCH (directedMovie {title: $director})<-[:DIRECTED]-(directors) RETURN directors.name", $statement);
+$this->assertSame('MATCH (directedMovie {title: $director})<-[:DIRECTED]-(directors) RETURN directors.name', $statement);
 ```

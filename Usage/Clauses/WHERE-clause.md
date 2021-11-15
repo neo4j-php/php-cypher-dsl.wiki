@@ -12,7 +12,7 @@ $statement = Query::new()
 $this->assertSame("WHERE (n >= 10)", $statement);
 ```
 
-```
+```php
 $variable = Query::variable("n");
 
 $exists = new Exists((new MatchClause())->addPattern(Query::node()->named($variable)));

@@ -36,7 +36,6 @@ To find 10 people:
 $people = Query::variable("people");
 $person = Query::node("Person")->named($people);
 
-$query = new Query();
 $statement = Query::new()
         ->match($person)
 	->returning($people->property("name"))

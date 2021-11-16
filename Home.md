@@ -4,8 +4,8 @@ This manual is written for people interested in creating Cypher queries via PHP.
 
 1. [Installation](Installation)
 1. Usage
-    1. [Clauses](Usage/Clauses)
-        1. [CALL procedure](Usage/Clauses/CALL procedure clause)
+    1. [Clauses](Clauses)
+        1. [CALL procedure](CALL-procedure-clause)
         1. [CREATE](Usage/Clauses/CREATE clause)
         1. [DELETE](Usage/Clauses/DELETE clause)
         1. [LIMIT](Usage/Clauses/LIMIT clause)

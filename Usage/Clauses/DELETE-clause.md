@@ -1,23 +1,27 @@
-The `DELETE` clause accepts a list of nodes to be deleted
+The `DELETE` clause accepts a list of variables to be deleted
 
 # Examples
 
 ```php
-$tom = Query::node("Person")->named("tom");
+$tomVariable = Query::variable("tom");
+$tomNode = $tomVariable->withProperty('name', Query::literal('tom'))->labeled("Person");
 
 $statement = Query::new()
-	->delete($tom)
+	->match($tomNode)
+        ->delete($tomVariable)
 	->build();
 
-$this->assertSame("DELETE (tom:Person)", $statement);
+$this->assertSame("MATCH (tom:Person {name: 'tom'}) DELETE tom", $statement);
 ```
 
 ```php
-$tom = Query::node("Person")->named("tom");
+$tomVariable = Query::variable("tom");
+$tomNode = $tomVariable->withProperty('name', Query::literal('tom'))->labeled("Person");
 
 $statement = Query::new()
-	->detachDelete($tom)
+        ->match($tomNode)
+	->detachDelete($tomVariable)
 	->build();
 
-$this->assertSame("DETACH DELETE (tom:Person)", $statement);
+$this->assertSame("MATCH (tom:Person {name: 'tom'}) DETACH DELETE tom", $statement);
 ```

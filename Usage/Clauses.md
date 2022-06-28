@@ -1,5 +1,6 @@
 Currently, `php-cypher-dsl` supports the following clauses:
 
+- [CALL](CALL-clause)
 - [CALL procedure](CALL-procedure-clause)
 - [CREATE](CREATE-clause)
 - [DELETE](DELETE-clause)
@@ -11,10 +12,11 @@ Currently, `php-cypher-dsl` supports the following clauses:
 - [REMOVE](REMOVE-clause)
 - [RETURN](RETURN-clause)
 - [SET](SET-clause)
+- [SKIP](SKIP-clause)
+- [UNION](UNION-clause)
 - [WHERE](WHERE-clause)
 - [WITH](WITH-clause)
-- [Raw clauses](RAW-clause)
 
 ## Raw clauses
 
-See [this page](RAW-clause) for documentation on how to use raw clauses.
+See [this page](RAW-clause) for documentation on how to use raw clauses. A raw clause can be used for clauses that have not (yet) been implemented.

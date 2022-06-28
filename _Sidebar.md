@@ -1,6 +1,7 @@
 1. [Installation](Installation)
 1. Usage
     1. [Clauses](Clauses)
+        1. [CALL](CALL-clause)
         1. [CALL procedure](CALL-procedure-clause)
         1. [CREATE](CREATE-clause)
         1. [DELETE](DELETE-clause)
@@ -12,6 +13,8 @@
         1. [REMOVE](REMOVE-clause)
         1. [RETURN](RETURN-clause)
         1. [SET](SET-clause)
+        1. [SKIP](SKIP-clause)
+        1. [UNION](UNION-clause)
         1. [WHERE](WHERE-clause)
         1. [WITH](WITH-clause)
         1. [Raw clauses](RAW-clause)

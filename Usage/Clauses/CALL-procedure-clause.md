@@ -1,4 +1,13 @@
-The `CALL procedure` clause accepts a procedure name, a list of arguments and a list of variables to yield.
+The [`CALL procedure`](https://neo4j.com/docs/cypher-manual/current/clauses/call/) clause accepts a procedure to call and a list of variables to yield.
+
+```php
+Query::callProcedure(Procedure|string $procedure, AnyType|bool|float|int|array|Pattern|string|(AnyType|bool|float|int|array|Pattern|string)[] $yields = []): Query
+```
+
+# Parameters
+
+* `$procedure`: The procedure to call.
+* `$yields`: The result fields that should be returned.
 
 # Examples
 
@@ -7,27 +16,29 @@ $statement = Query::new()
 	->callProcedure("apoc.json")
 	->build();
 
-$this->assertSame("CALL apoc.json()", $statement);
+$this->assertSame("CALL `apoc.json`()", $statement);
 ```
 
 ```php
-$name = Query::variable("name");
-$signature = Query::variable("signature");
-
 $statement = Query::new()
-	->callProcedure("dbms.procedures", [], [$name, $signature])
-	->build();
+    ->callProcedure("dbms.procedures", [
+        Query::variable('name'),
+        Query::variable('signature')
+    ])
+    ->build();
 
-$this->assertSame("CALL dbms.procedures() YIELD name, signature", $statement);
+$this->assertSame("CALL `dbms.procedures`() YIELD name, signature", $statement);
 ```
 
 ```php
-$username = Query::literal("example_username");
-$password = Query::literal("example_password");
-
+$procedure = Procedure::raw("dbms.security.createUser", ['example_username', 'example_password', false]);
 $statement = Query::new()
-	->callProcedure("dbms.security.createUser", [$username, $password, Query::literal(false)])
-	->build();
+    ->callProcedure($procedure)
+    ->build();
 
-$this->assertSame("CALL dbms.security.createUser('example_username', 'example_password', false)", $statement);
+$this->assertSame("CALL `dbms.security.createUser`('example_username', 'example_password', false)", $statement);
 ```
+
+# External links
+
+* [Corresponding documentation on Neo4j.com](https://neo4j.com/docs/cypher-manual/current/clauses/call/)

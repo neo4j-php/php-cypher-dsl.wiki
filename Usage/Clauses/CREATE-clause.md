@@ -1,13 +1,42 @@
-The `CREATE` clause accepts a list of patterns to create.
+The [`CREATE`](https://neo4j.com/docs/cypher-manual/current/clauses/create/) clause accepts a list of patterns to create.
+
+```php
+Query::create(CompletePattern|CompletePattern[] $patterns): Query
+```
+
+# Parameters
+
+* `$patterns`: The pattern to create.
 
 # Examples
 
 ```php
-$tom = Query::node("Person")->named("tom");
+$query = Query::new()
+    ->create(Query::node("Person"))
+    ->build();
 
-$statement = Query::new()
-	->create($tom)
-	->build();
-
-$this->assertSame("CREATE (tom:Person)", $statement);
+$this->assertSame("CREATE (:Person)", $query);
 ```
+
+```php
+$query = Query::new()
+    ->create(Query::node("Person")->withVariable('n')->withProperties([
+        'name' => 'Marijn',
+        'title' => 'Maintainer'
+    ]))
+    ->build();
+
+$this->assertSame("CREATE (n:Person {name: 'Marijn', title: 'Maintainer'})", $query);
+```
+
+```php
+$query = Query::new()
+    ->create([Query::node("Person"), Query::node("Animal")])
+    ->build();
+
+$this->assertSame("CREATE (:Person), (:Animal)", $query);
+```
+
+# External links
+
+* [Corresponding documentation on Neo4j.com](https://neo4j.com/docs/cypher-manual/current/clauses/create/)

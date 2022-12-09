@@ -4,12 +4,12 @@ The `RAW` clause is a pseudo-clause that accepts a clause name and a clause subj
 Query::raw(string $clause, string $subject): Query
 ```
 
-# Parameters
+## Parameters
 
 * **`$clause`** : The name of the clause, for instance "MATCH".
 * **`$subject`** : The subject (body) of the clause.
 
-# Examples
+## Examples
 
 ```php
 $nested = Query::variable("nested");

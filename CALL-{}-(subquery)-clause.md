@@ -9,6 +9,11 @@ Query::call(callable|Query $query, Pattern|string|Variable|(Pattern|string|Varia
 * `$query`: Either a decorator taking a Query instance, or a Query instance.
 * `$variables`: The variables or patterns to include in the WITH clause. Variable names given as strings will automatically be converted to `Variable` objects.
 
+# Relevant methods
+
+* `withSubQuery(Query $subQuery): self`: Sets the query to call. This overwrites any previously set sub-query.
+* `addWithVariable(Pattern|string|Variable ...$variables): self`: Add one or more variables to include in the `WITH` clause.
+
 # Examples
 
 ```php

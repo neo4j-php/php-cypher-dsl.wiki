@@ -10,7 +10,7 @@ Query::detachDelete(Pattern|StructuralType|(Pattern|StructuralType)[] $structure
 * **`$structures`** : The structures to delete. If a `Pattern` is given, it is automatically converted to a variable.
 * **`$detach`** : Whether to `DETACH DELETE`.
 
-# Relevant methods
+## Relevant methods
 
 * **`setDetach(bool $detach = true): self`** : Sets the clause to `DETACH DELETE`.
 * **`addStructure(Pattern|StructuralType ...$structures): self`** : Add one or more structures to delete.

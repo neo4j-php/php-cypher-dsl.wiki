@@ -11,8 +11,8 @@ Query::callProcedure(Procedure|string $procedure, AnyType|bool|float|int|array|P
 
 ## Relevant methods
 
-* ** `setProcedure(Procedure $procedure): self`** : Sets the procedure to call. This overwrites any previously set procedure.
-* ** `addYield(Alias|string|Variable $yields): self`** : Adds one or more variables to yield.
+* **`setProcedure(Procedure $procedure): self`** : Sets the procedure to call. This overwrites any previously set procedure.
+* **`addYield(Alias|string|Variable $yields): self`** : Adds one or more variables to yield.
 
 ## Examples
 

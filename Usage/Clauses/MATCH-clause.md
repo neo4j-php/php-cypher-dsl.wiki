@@ -1,15 +1,77 @@
-The `MATCH` clause accepts a list of patterns to match on.
-
-# Examples
+The [`MATCH`](https://neo4j.com/docs/cypher-manual/current/clauses/match/) clause is used to search for the pattern described in it. It accepts a list of patterns to match on.
 
 ```php
-$a = Query::node("a");
-$b = Query::node("b");
-$c = Query::node("c");
-
-$statement = Query::new()
-	->match([$a, $b, $c])
-	->build();
-
-$this->assertSame("MATCH (:a), (:b), (:c)", $statement);
+Query::match(CompletePattern|CompletePattern[] $patterns): Query
 ```
+
+## Parameters
+
+* **`$patterns`** : The patterns to match on.
+
+## Examples
+
+### Get all nodes
+
+```php
+$n = Query::node();
+$query = Query::new()
+    ->match($n)
+    ->returning($n)
+    ->build();
+
+$this->assertStringMatchesFormat("MATCH (%s) RETURN %s", $query);
+```
+
+### Get all nodes with a label
+
+```php
+$movie = Query::node("Movie");
+$query = Query::new()
+    ->match($movie)
+    ->returning($movie->property("title"))
+    ->build();
+
+$this->assertStringMatchesFormat("MATCH (%s:Movie) RETURN %s.title", $query);
+```
+
+### Related nodes
+
+```php
+$movie = Query::node();
+$query = Query::new()
+    ->match(Query::node()->withProperties(['name' => 'Oliver Stone'])->relationshipUni($movie))
+    ->returning($movie->property("title"))
+    ->build();
+
+$this->assertStringMatchesFormat("MATCH ({name: 'Oliver Stone'})--(%s) RETURN %s.title", $query);
+```
+
+### Match with labels
+
+```php
+$movie = Query::node('Movie');
+$query = Query::new()
+    ->match(Query::node('Person')->withProperties(['name' => 'Oliver Stone'])->relationshipUni($movie))
+    ->returning($movie->property("title"))
+    ->build();
+
+$this->assertStringMatchesFormat("MATCH (:Person {name: 'Oliver Stone'})--(%s:Movie) RETURN %s.title", $query);
+```
+
+### Match with a label expression for the node labels
+
+> The more complex label expression syntax added in Neo4j 5.0 is not yet supported.
+
+```php
+$n = Query::node()->addLabel('Movie', 'Person');
+$query = Query::new()
+    ->match($n)
+    ->returning(['name' => $n->property("name"), 'title' => $n->property("title")])
+    ->build();
+
+$this->assertStringMatchesFormat("MATCH (%s:Movie:Person) RETURN %s.name AS name, %s.title AS title", $query);
+```
+
+## External links
+
+* [Corresponding documentation on Neo4j.com](https://neo4j.com/docs/cypher-manual/current/clauses/match/)

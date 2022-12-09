@@ -20,7 +20,7 @@
         1. [Raw clause](RAW-clause)
     1. [Combining clauses](Combining-clauses)
     1. [Expressions](Expressions)
-    1. [Functions](Functions)
+    1. [Procedures](Procedures)
     1. [Literals](Literals)
     1. [Parameters](Parameters)
     1. [Functions](Functions)

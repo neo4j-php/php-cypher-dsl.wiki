@@ -6,7 +6,7 @@ Query::match(CompletePattern|CompletePattern[] $patterns): Query
 
 ## Parameters
 
-* **`$patterns`** : The patterns to match on.
+* **`$patterns`** : A single pattern to match, or a non-empty list of patterns to match.
 
 ## Examples
 

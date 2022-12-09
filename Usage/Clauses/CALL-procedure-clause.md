@@ -4,17 +4,19 @@ The [`CALL procedure`](https://neo4j.com/docs/cypher-manual/current/clauses/call
 Query::callProcedure(Procedure|string $procedure, AnyType|bool|float|int|array|Pattern|string|(AnyType|bool|float|int|array|Pattern|string)[] $yields = []): Query
 ```
 
-# Parameters
+## Parameters
 
 * **`$procedure`** : The procedure to call.
 * **`$yields`** : The result fields that should be returned.
 
-# Relevant methods
+## Relevant methods
 
 * ** `setProcedure(Procedure $procedure): self`** : Sets the procedure to call. This overwrites any previously set procedure.
 * ** `addYield(Alias|string|Variable $yields): self`** : Adds one or more variables to yield.
 
-# Examples
+## Examples
+
+### Call a procedure using `CALL`
 
 ```php
 $statement = Query::new()
@@ -23,6 +25,8 @@ $statement = Query::new()
 
 $this->assertSame("CALL `apoc.json`()", $statement);
 ```
+
+### Call a procedure using `CALL YIELD`
 
 ```php
 $statement = Query::new()
@@ -34,6 +38,8 @@ $statement = Query::new()
 
 $this->assertSame("CALL `dbms.procedures`() YIELD name, signature", $statement);
 ```
+
+### Call a procedure with literal arguments
 
 ```php
 $procedure = Procedure::raw("dbms.security.createUser", ['example_username', 'example_password', false]);

@@ -5,7 +5,7 @@ Query::delete(Pattern|StructuralType|(Pattern|StructuralType)[] $structures, boo
 Query::detachDelete(Pattern|StructuralType|(Pattern|StructuralType)[] $structures): Query
 ```
 
-# Parameters
+## Parameters
 
 * **`$structures`** : The structures to delete. If a `Pattern` is given, it is automatically converted to a variable.
 * **`$detach`** : Whether to `DETACH DELETE`.
@@ -15,9 +15,9 @@ Query::detachDelete(Pattern|StructuralType|(Pattern|StructuralType)[] $structure
 * **`setDetach(bool $detach = true): self`** : Sets the clause to `DETACH DELETE`.
 * **`addStructure(Pattern|StructuralType ...$structures): self`** : Add one or more structures to delete.
 
-# Examples
+## Examples
 
-## Delete a single node
+### Delete a single node
 
 ```php
 $unknown = Query::node('Person')->withProperties([
@@ -32,7 +32,7 @@ $query = Query::new()
 $this->assertStringMatchesFormat("MATCH (%s:Person {name: 'UNKNOWN'}) DELETE %s", $query);
 ```
 
-## Delete all nodes
+### Delete all nodes
 
 ```php
 $everything = Query::node();
@@ -45,7 +45,7 @@ $query = Query::new()
 $this->assertStringMatchesFormat("MATCH (%s) DELETE %s", $query);
 ```
 
-## Delete all nodes and relationships
+### Delete all nodes and relationships
 
 ```php
 $everything = Query::node();
@@ -69,7 +69,7 @@ $query = Query::new()
 $this->assertStringMatchesFormat("MATCH (%s) DETACH DELETE %s", $query);
 ```
 
-## Delete multiple (independent) nodes
+### Delete multiple (independent) nodes
 
 ```php
 $persons = Query::node('Person');
@@ -83,6 +83,6 @@ $query = Query::new()
 $this->assertStringMatchesFormat("MATCH (%s:Person), (%s:Animal) DELETE %s, %s", $query);
 ```
 
-# External links
+## External links
 
 * [Corresponding documentation on Neo4j.com](https://neo4j.com/docs/cypher-manual/current/clauses/delete/)

@@ -8,6 +8,10 @@ Query::match(CompletePattern|CompletePattern[] $patterns): Query
 
 * **`$patterns`** : A single pattern to match, or a non-empty list of patterns to match.
 
+## Relevant methods
+
+* **`addPattern(CompletePattern ...$pattern): self`** : Add one or more patterns.
+
 ## Examples
 
 ### Get all nodes

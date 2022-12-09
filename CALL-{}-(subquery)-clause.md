@@ -1,4 +1,4 @@
-The [`CALL`](https://neo4j.com/docs/cypher-manual/current/clauses/call-subquery/) clause accepts a query and a list of values to include in the WITH clause for correlation.
+The [`CALL {}`](https://neo4j.com/docs/cypher-manual/current/clauses/call-subquery/) clause evaluates a subquery that returns some values. It accepts a query and a list of values to include in the `WITH` clause for correlation.
 
 ```php
 Query::call(callable|Query $query, Pattern|string|Variable|(Pattern|string|Variable)[] $variables = []): Query

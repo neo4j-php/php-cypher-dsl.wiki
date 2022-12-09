@@ -1,4 +1,4 @@
-The [`CALL procedure`](https://neo4j.com/docs/cypher-manual/current/clauses/call/) clause accepts a procedure to call and a list of variables to yield.
+The [`CALL procedure`](https://neo4j.com/docs/cypher-manual/current/clauses/call/) clause is used to call a procedure deployed in the database. It accepts a procedure to call and a list of variables to yield.
 
 ```php
 Query::callProcedure(Procedure|string $procedure, AnyType|bool|float|int|array|Pattern|string|(AnyType|bool|float|int|array|Pattern|string)[] $yields = []): Query

@@ -1,4 +1,4 @@
-The [`CREATE`](https://neo4j.com/docs/cypher-manual/current/clauses/create/) clause accepts a list of patterns to create.
+The [`CREATE`](https://neo4j.com/docs/cypher-manual/current/clauses/create/) clause is used to create graph elements — nodes and relationships. It accepts a list of patterns to create.
 
 ```php
 Query::create(CompletePattern|CompletePattern[] $patterns): Query
@@ -6,7 +6,11 @@ Query::create(CompletePattern|CompletePattern[] $patterns): Query
 
 # Parameters
 
-* `$patterns`: The pattern to create.
+* **`$patterns`** : The pattern to create.
+
+# Relevant methods
+
+* **`addPattern(CompletePattern ...$pattern): self`** : Add one or more patterns to create.
 
 # Examples
 

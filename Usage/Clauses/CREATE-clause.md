@@ -4,15 +4,15 @@ The [`CREATE`](https://neo4j.com/docs/cypher-manual/current/clauses/create/) cla
 Query::create(CompletePattern|CompletePattern[] $patterns): Query
 ```
 
-# Parameters
+## Parameters
 
 * **`$patterns`** : The pattern to create.
 
-# Relevant methods
+## Relevant methods
 
 * **`addPattern(CompletePattern ...$pattern): self`** : Add one or more patterns to create.
 
-# Examples
+## Examples
 
 ```php
 $query = Query::new()
@@ -41,6 +41,6 @@ $query = Query::new()
 $this->assertSame("CREATE (:Person), (:Animal)", $query);
 ```
 
-# External links
+## External links
 
 * [Corresponding documentation on Neo4j.com](https://neo4j.com/docs/cypher-manual/current/clauses/create/)

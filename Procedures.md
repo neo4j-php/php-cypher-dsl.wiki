@@ -5,5 +5,5 @@ You can use functions in your Cypher query. There are many functions in Cypher, 
 To check whether a list is empty:
 
 ```php
-$isEmpty = FunctionCall::isEmpty($list);
+$isEmpty = Procedure::isEmpty($list);
 ```

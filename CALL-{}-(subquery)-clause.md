@@ -4,17 +4,17 @@ The [`CALL {}`](https://neo4j.com/docs/cypher-manual/current/clauses/call-subque
 Query::call(callable|Query $query, Pattern|string|Variable|(Pattern|string|Variable)[] $variables = []): Query
 ```
 
-# Parameters
+## Parameters
 
 * **`$query`** : Either a decorator taking a Query instance, or a Query instance.
 * **`$variables`** : The variables or patterns to include in the WITH clause. Variable names given as strings will automatically be converted to `Variable` objects.
 
-# Relevant methods
+## Relevant methods
 
 * **`withSubQuery(Query $subQuery): self`** : Sets the query to call. This overwrites any previously set sub-query.
 * **`addWithVariable(Pattern|string|Variable ...$variables): self`** : Add one or more variables to include in the `WITH` clause.
 
-# Examples
+## Examples
 
 ```php
 $query = Query::new()

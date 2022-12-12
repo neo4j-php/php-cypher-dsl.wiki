@@ -3,15 +3,13 @@ The examples below are written in PHP 7.4. The examples below are copies of the 
 To match and return all movies, build your statement like this:
 
 ```php
-$m = Query::variable("m");
-$movie = Query::node("Movie")->named($m);
+$movie = node("Movie");
+$query = query()
+    ->match($movie)
+    ->returning($movie)
+    ->build();
 
-$query = new Query();
-$statement = $query->match($movie)
-	->returning($m)
-	->build();
-
-$this->assertSame("MATCH (m:Movie) RETURN m", $statement);
+$this->assertStringMatchesFormat("MATCH (%s:Movie) RETURN %s", $query);
 ```
 
 To find the actor named "Tom Hanks":

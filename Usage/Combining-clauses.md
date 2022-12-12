@@ -2,7 +2,7 @@ The `Query` class is used to combine multiple clauses into a single query. To cr
 
 You can use any of the provided functions to construct and add clause to the query, or you can use `Query::addClause` to add a `Clause` class directly.
 
-# Examples
+## Examples
 
 The example below combines a `WHERE` clause with a `RETURN` clause.
 

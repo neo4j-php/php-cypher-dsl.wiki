@@ -1,6 +1,6 @@
 php-cypher-dsl can be used to build complex queries in Cypher.
 
-# Examples
+## Examples
 
 To match only movies released in the 1990s:
 
@@ -20,7 +20,7 @@ $expression = $name->notEquals("Tom Hanks");
 $this->assertSame("(actor.name <> 'Tom Hanks')", $expression->toQuery());
 ```
 
-# Raw expressions
+## Raw expressions
 
 It is possible to use raw text in an expression.
 

@@ -1,3 +1,5 @@
+> The wiki is in the process of being updated to php-cypher-dsl 5.0. Therefore, some links may not work correctly.
+
 This manual is written for people interested in creating Cypher queries via PHP.
 
 # Table of contents

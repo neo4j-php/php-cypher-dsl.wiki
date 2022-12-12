@@ -1,4 +1,4 @@
-You can use literals in your Cypher query by using the `Query::literal` helper function.
+You can use literals in your Cypher query by using the `Query::literal` helper function. In most cases, PHP literals are automatically converted to Cypher literals.
 
 # Examples
 

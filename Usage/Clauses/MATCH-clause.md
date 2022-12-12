@@ -76,6 +76,48 @@ $query = Query::new()
 $this->assertStringMatchesFormat("MATCH (%s:Movie:Person) RETURN %s.name AS name, %s.title AS title", $query);
 ```
 
+### Outgoing relationships
+
+```php
+$movie = Query::node();
+$query = Query::new()
+    ->match(
+        Query::node('Person')->withProperties(['name' => 'Oliver Stone'])->relationshipTo($movie)
+    )
+    ->returning($movie->property('title'))
+    ->build();
+
+$this->assertStringMatchesFormat("MATCH (:Person {name: 'Oliver Stone'})-->(%s) RETURN %s.title", $query);
+```
+
+### Directed relationships with variable
+
+```php
+$r = Query::relationshipTo();
+$query = Query::new()
+    ->match(Query::node('Person')->withProperties(['name' => 'Oliver Stone'])->relationship($r, Query::node()))
+    ->returning($r)
+    ->build();
+
+$this->assertStringMatchesFormat("MATCH (:Person {name: 'Oliver Stone'})-[%s]->() RETURN %s", $query);
+```
+
+### Match on relationship type
+
+```php
+$actor = Query::node();
+$query = Query::new()
+    ->match(
+        Query::node('Movie')
+            ->withProperties(['title' => 'Wall Street'])
+            ->relationshipFrom($actor, 'ACTED_IN')
+    )
+    ->returning($actor->property('name'))
+    ->build();
+
+$this->assertStringMatchesFormat("MATCH (:Movie {title: 'Wall Street'})<-[:ACTED_IN]-(%s) RETURN %s.name", $query);
+```
+
 ## External links
 
 * [Corresponding documentation on Neo4j.com](https://neo4j.com/docs/cypher-manual/current/clauses/match/)

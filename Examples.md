@@ -15,113 +15,101 @@ $this->assertStringMatchesFormat("MATCH (%s:Movie) RETURN %s", $query);
 To find the actor named "Tom Hanks":
 
 ```php
-$tom = Query::variable("tom");
-$tomHanks = Query::node()->named($tom)->withProperties([
-	"name" => Query::literal("Tom Hanks")
+$tom = node()->withProperties([
+    'name' => 'Tom Hanks',
 ]);
 
-$query = new Query();
-$statement = $query->match($tomHanks)
-	->returning($tom)
-	->build();
+$query = query()
+    ->match($tom)
+    ->returning($tom)
+    ->build();
 
-$this->assertSame("MATCH (tom {name: 'Tom Hanks'}) RETURN tom", $statement);
+$this->assertStringMatchesFormat("MATCH (%s {name: 'Tom Hanks'}) RETURN %s", $query);
+```
+
+To find the movie with the title "Cloud Atlas":
+
+```php
+$cloudAtlas = node()->withProperties([
+    'title' => 'Cloud Atlas',
+]);
+
+$query = query()
+    ->match($cloudAtlas)
+    ->returning($cloudAtlas)
+    ->build();
+
+$this->assertStringMatchesFormat("MATCH (%s {title: 'Cloud Atlas'}) RETURN %s", $query);
 ```
 
 To find 10 people:
 
 ```php
-$people = Query::variable("people");
-$person = Query::node("Person")->named($people);
+$people = node('Person');
 
-$statement = Query::new()
-        ->match($person)
-	->returning($people->property("name"))
-	->limit(Query::literal(10))
-	->build();
+$query = query()
+    ->match($people)
+    ->returning($people->property('name'))
+    ->limit(10)
+    ->build();
 
-$this->assertSame("MATCH (people:Person) RETURN people.name LIMIT 10", $statement);
+$this->assertStringMatchesFormat("MATCH (%s:Person) RETURN %s.name LIMIT 10", $query);
 ```
 
 To find movies released in the 1990s:
 
 ```php
-$nineties = Query::variable("nineties");
-$released = $nineties->property("released");
-$movie = Query::node("Movie")->named($nineties);
-$expression = $released->gte(Query::literal(1990))->and($released->lt(Query::literal(2000)));
+$nineties = node('Movie');
+$query = query()
+    ->match($nineties)
+    ->where([
+        $nineties->property('released')->gte(1990),
+        $nineties->property('released')->lt(2000),
+    ])
+    ->returning($nineties->property('title'))
+    ->build();
 
-$statement = Query::new()
-        ->match($movie)
-	->where($expression)
-	->returning($nineties->property("title"))
-	->build();
-
-$this->assertSame("MATCH (nineties:Movie) WHERE ((nineties.released >= 1990) AND (nineties.released < 2000)) RETURN nineties.title", $statement);
+$this->assertStringMatchesFormat("MATCH (%s:Movie) WHERE ((%s.released >= 1990) AND (%s.released < 2000)) RETURN %s.title", $query);
 ```
 
 To list all Tom Hanks movies:
 
 ```php
-$tom = Query::variable("tom");
-$person = Query::node("Person")->withProperties([
-	"name" => Query::literal("Tom Hanks")
-])->named($tom);
+$movies = node();
+$tom = node('Person')->withProperties(['name' => 'Tom Hanks']);
 
-$tomHanksMovies = Query::variable("tomHanksMovies");
-$tomHanksMoviesNode = Query::node()->named($tomHanksMovies);
+$query = query()
+    ->match($tom->relationshipTo($movies, 'ACTED_IN'))
+    ->returning([$tom, $movies])
+    ->build();
 
-$statement = Query::new()
-	->match($person->relationshipTo($tomHanksMoviesNode)->withType("ACTED_IN"))
-	->returning([$tom, $tomHanksMovies])
-	->build();
-
-$this->assertSame("MATCH (tom:Person {name: 'Tom Hanks'})-[:`ACTED_IN`]->(tomHanksMovies) RETURN tom, tomHanksMovies", $statement);
+$this->assertStringMatchesFormat("MATCH (%s:Person {name: 'Tom Hanks'})-[:ACTED_IN]->(%s) RETURN %s, %s", $query);
 ```
 
 To find out who directed "Cloud Atlas":
 
 ```php
-$cloudAtlas = Query::variable("cloudAtlas");
-$cloudAtlasNode = Query::node()
-	->named($cloudAtlas)
-	->withProperties(["title" => Query::literal("Cloud Atlas")]);
+$directors = node();
+$cloudAtlas = node()->withProperties(['title' => 'Cloud Atlas',]);
 
-$directors = Query::variable("directors");
-$directorsNode = Query::node()->named($directors);
+$query = query()
+    ->match($cloudAtlas->relationshipFrom($directors, 'DIRECTED'))
+    ->returning($directors->property('name'))
+    ->build();
 
-$statement = Query::new()
-	->match($cloudAtlasNode->relationshipFrom($directorsNode)->withType("DIRECTED"))
-	->returning($directors->property("name"))
-	->build();
-
-$this->assertSame("MATCH (cloudAtlas {title: 'Cloud Atlas'})<-[:DIRECTED]-(directors) RETURN directors.name", $statement);
+$this->assertStringMatchesFormat("MATCH ({title: 'Cloud Atlas'})<-[:DIRECTED]-(%s) RETURN %s.name", $query);
 ```
 
 To find Tom Hanks' co-actors:
 
 ```php
-$tom = Query::variable("tom");
-$tomNode = Query::node("Person")->withProperties([
-	"name" => Query::literal("Tom Hanks")
-])->named($tom);
+$coActors = node();
+$tom = node('Person')->withProperties(['name' => 'Tom Hanks']);
 
-$movie = Query::variable("m");
-$movieNode = Query::node()->named($movie);
+$query = query()
+    ->match($tom->relationshipTo(node(), 'ACTED_IN')->relationshipFrom($coActors, 'ACTED_IN'))
+    ->returning($coActors->property('name'))
+    ->build();
 
-$coActors = Query::variable("coActors");
-$coActorsNode = Query::node()->named($coActors);
-
-$statement = Query::new()
-	->match($tomNode->relationshipTo($movieNode)->withType("ACTED_IN")->relationshipFrom($coActorsNode)->withType("ACTED_IN"))
-	->returning($coActors->property("name"))
-	->build();
-
-$this->assertSame("MATCH (tom:Person {name: 'Tom Hanks'})-[:`ACTED_IN`]->(m)<-[:`ACTED_IN`]-(coActors) RETURN coActors.name", $statement);
+$this->assertStringMatchesFormat("MATCH (:Person {name: 'Tom Hanks'})-[:ACTED_IN]->()<-[:ACTED_IN]-(%s) RETURN %s.name", $query);
 ```
-
-
-
-
-
-

@@ -19,9 +19,9 @@ Query::callProcedure(Procedure|string $procedure, AnyType|bool|float|int|array|P
 ### Call a procedure using `CALL`
 
 ```php
-$statement = Query::new()
-	->callProcedure("apoc.json")
-	->build();
+$statement = query()
+    ->callProcedure("apoc.json")
+    ->build();
 
 $this->assertSame("CALL `apoc.json`()", $statement);
 ```
@@ -29,21 +29,22 @@ $this->assertSame("CALL `apoc.json`()", $statement);
 ### Call a procedure using `CALL YIELD`
 
 ```php
-$statement = Query::new()
+$statement = query()
     ->callProcedure("dbms.procedures", [
-        Query::variable('name'),
-        Query::variable('signature')
+        variable('name'),
+        variable('signature'),
     ])
     ->build();
 
 $this->assertSame("CALL `dbms.procedures`() YIELD name, signature", $statement);
+
 ```
 
 ### Call a procedure with literal arguments
 
 ```php
 $procedure = Procedure::raw("dbms.security.createUser", ['example_username', 'example_password', false]);
-$statement = Query::new()
+$statement = query()
     ->callProcedure($procedure)
     ->build();
 

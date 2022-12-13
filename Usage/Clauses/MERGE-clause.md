@@ -21,9 +21,9 @@ Query::merge(CompletePattern $pattern, ?SetClause $createClause = null, ?SetClau
 ### Merge single node with a label
 
 ```php
-$robert = Query::node('Critic');
+$robert = node('Critic');
 
-$query = Query::new()
+$query = query()
     ->merge($robert)
     ->returning($robert)
     ->build();
@@ -34,10 +34,10 @@ $this->assertStringMatchesFormat("MERGE (%s:Critic) RETURN %s", $query);
 ### Merge with `ON CREATE`
 
 ```php
-$keanu = Query::node('Person')->withProperties(['name' => 'Keanu Reeves']);
+$keanu = node('Person')->withProperties(['name' => 'Keanu Reeves']);
 
-$query = Query::new()
-    ->merge($keanu, (new SetClause())->add($keanu->property('created')->replaceWith(Query::procedure()::raw('timestamp'))))
+$query = query()
+    ->merge($keanu, (new SetClause())->add($keanu->property('created')->replaceWith(procedure()::raw('timestamp'))))
     ->returning([$keanu->property('name'), $keanu->property('created')])
     ->build();
 
@@ -47,10 +47,10 @@ $this->assertStringMatchesFormat("MERGE (%s:Person {name: 'Keanu Reeves'}) ON CR
 ### Merge with `ON MATCH`
 
 ```php
-$keanu = Query::node('Person')->withProperties(['name' => 'Keanu Reeves']);
+$keanu = node('Person')->withProperties(['name' => 'Keanu Reeves']);
 
-$query = Query::new()
-    ->merge($keanu, null, (new SetClause())->add($keanu->property('created')->replaceWith(Query::procedure()::raw('timestamp'))))
+$query = query()
+    ->merge($keanu, null, (new SetClause())->add($keanu->property('created')->replaceWith(procedure()::raw('timestamp'))))
     ->returning([$keanu->property('name'), $keanu->property('created')])
     ->build();
 

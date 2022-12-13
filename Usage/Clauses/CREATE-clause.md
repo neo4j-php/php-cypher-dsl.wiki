@@ -15,18 +15,18 @@ Query::create(CompletePattern|CompletePattern[] $patterns): Query
 ## Examples
 
 ```php
-$query = Query::new()
-    ->create(Query::node("Person"))
+$query = query()
+    ->create(node("Person"))
     ->build();
 
 $this->assertSame("CREATE (:Person)", $query);
 ```
 
 ```php
-$query = Query::new()
-    ->create(Query::node("Person")->withVariable('n')->withProperties([
+$query = query()
+    ->create(node("Person")->withVariable('n')->withProperties([
         'name' => 'Marijn',
-        'title' => 'Maintainer'
+        'title' => 'Maintainer',
     ]))
     ->build();
 
@@ -34,8 +34,8 @@ $this->assertSame("CREATE (n:Person {name: 'Marijn', title: 'Maintainer'})", $qu
 ```
 
 ```php
-$query = Query::new()
-    ->create([Query::node("Person"), Query::node("Animal")])
+$query = query()
+    ->create([node("Person"), node("Animal")])
     ->build();
 
 $this->assertSame("CREATE (:Person), (:Animal)", $query);

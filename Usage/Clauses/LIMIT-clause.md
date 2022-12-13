@@ -17,8 +17,8 @@ Query::limit(int|IntegerType $limit): Query
 ### Return a limited subset of the rows
 
 ```php
-$persons = Query::node('Person');
-$query = Query::new()
+$persons = node('Person');
+$query = query()
     ->match($persons)
     ->returning($persons->property('name'))
     ->limit(3)

@@ -17,9 +17,10 @@ Query::call(callable|Query $query, Pattern|string|Variable|(Pattern|string|Varia
 ## Examples
 
 ```php
-$query = Query::new()
-    ->call(static function (Query $query) {
-        $query->create(Query::node("Person"));
+$query = query()
+    ->call(static function (Query $query): void
+    {
+        $query->create(node("Person"));
     })
     ->build();
 
@@ -27,8 +28,8 @@ $this->assertSame("CALL { CREATE (:Person) }", $query);
 ```
 
 ```php
-$subQuery = Query::new()->create(Query::node("Person"));
-$query = Query::new()
+$subQuery = query()->create(node("Person"));
+$query = query()
     ->call($subQuery)
     ->build();
 
@@ -36,15 +37,17 @@ $this->assertSame("CALL { CREATE (:Person) }", $query);
 ```
 
 ```php
-$person = Query::variable();
-$query = Query::new()
-    ->match(Query::node('Person')->withVariable($person))
-    ->call(static function (Query $query) use ($person) {
+$person = variable();
+$query = query()
+    ->match(node('Person')->withVariable($person))
+    ->call(static function (Query $query) use ($person): void
+    {
         $query->remove($person->labeled('Person'));
     }, [$person])
     ->build();
 
 $this->assertStringMatchesFormat("MATCH (%s:Person) CALL { WITH %s REMOVE %s:Person }", $query);
+
 ```
 
 # External links

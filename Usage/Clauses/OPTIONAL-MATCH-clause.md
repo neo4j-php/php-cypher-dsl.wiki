@@ -15,8 +15,8 @@ Query::optionalMatch(CompletePattern|CompletePattern[] $patterns): Query
 ## Examples
 
 ```php
-$movies = Query::node("Movie");
-$query = Query::new()
+$movies = node("Movie");
+$query = query()
     ->optionalMatch($movies)
     ->build();
 

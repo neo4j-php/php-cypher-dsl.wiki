@@ -17,8 +17,8 @@ Query::match(CompletePattern|CompletePattern[] $patterns): Query
 ### Get all nodes
 
 ```php
-$n = Query::node();
-$query = Query::new()
+$n = node();
+$query = query()
     ->match($n)
     ->returning($n)
     ->build();
@@ -29,8 +29,8 @@ $this->assertStringMatchesFormat("MATCH (%s) RETURN %s", $query);
 ### Get all nodes with a label
 
 ```php
-$movie = Query::node("Movie");
-$query = Query::new()
+$movie = node("Movie");
+$query = query()
     ->match($movie)
     ->returning($movie->property("title"))
     ->build();
@@ -41,9 +41,9 @@ $this->assertStringMatchesFormat("MATCH (%s:Movie) RETURN %s.title", $query);
 ### Related nodes
 
 ```php
-$movie = Query::node();
-$query = Query::new()
-    ->match(Query::node()->withProperties(['name' => 'Oliver Stone'])->relationshipUni($movie))
+$movie = node();
+$query = query()
+    ->match(node()->withProperties(['name' => 'Oliver Stone'])->relationshipUni($movie))
     ->returning($movie->property("title"))
     ->build();
 
@@ -53,9 +53,9 @@ $this->assertStringMatchesFormat("MATCH ({name: 'Oliver Stone'})--(%s) RETURN %s
 ### Match with labels
 
 ```php
-$movie = Query::node('Movie');
-$query = Query::new()
-    ->match(Query::node('Person')->withProperties(['name' => 'Oliver Stone'])->relationshipUni($movie))
+$movie = node('Movie');
+$query = query()
+    ->match(node('Person')->withProperties(['name' => 'Oliver Stone'])->relationshipUni($movie))
     ->returning($movie->property("title"))
     ->build();
 
@@ -67,8 +67,8 @@ $this->assertStringMatchesFormat("MATCH (:Person {name: 'Oliver Stone'})--(%s:Mo
 > The more complex label expression syntax added in Neo4j 5.0 is not yet supported.
 
 ```php
-$n = Query::node()->addLabel('Movie', 'Person');
-$query = Query::new()
+$n = node()->addLabel('Movie', 'Person');
+$query = query()
     ->match($n)
     ->returning(['name' => $n->property("name"), 'title' => $n->property("title")])
     ->build();
@@ -79,10 +79,10 @@ $this->assertStringMatchesFormat("MATCH (%s:Movie:Person) RETURN %s.name AS name
 ### Outgoing relationships
 
 ```php
-$movie = Query::node();
-$query = Query::new()
+$movie = node();
+$query = query()
     ->match(
-        Query::node('Person')->withProperties(['name' => 'Oliver Stone'])->relationshipTo($movie)
+        node('Person')->withProperties(['name' => 'Oliver Stone'])->relationshipTo($movie)
     )
     ->returning($movie->property('title'))
     ->build();
@@ -93,9 +93,9 @@ $this->assertStringMatchesFormat("MATCH (:Person {name: 'Oliver Stone'})-->(%s) 
 ### Directed relationships with variable
 
 ```php
-$r = Query::relationshipTo();
-$query = Query::new()
-    ->match(Query::node('Person')->withProperties(['name' => 'Oliver Stone'])->relationship($r, Query::node()))
+$r = relationshipTo();
+$query = query()
+    ->match(node('Person')->withProperties(['name' => 'Oliver Stone'])->relationship($r, node()))
     ->returning($r)
     ->build();
 
@@ -105,10 +105,10 @@ $this->assertStringMatchesFormat("MATCH (:Person {name: 'Oliver Stone'})-[%s]->(
 ### Match on relationship type
 
 ```php
-$actor = Query::node();
-$query = Query::new()
+$actor = node();
+$query = query()
     ->match(
-        Query::node('Movie')
+        node('Movie')
             ->withProperties(['title' => 'Wall Street'])
             ->relationshipFrom($actor, 'ACTED_IN')
     )
@@ -121,11 +121,11 @@ $this->assertStringMatchesFormat("MATCH (:Movie {title: 'Wall Street'})<-[:ACTED
 ### Match on multiple relationship types
 
 ```php
-$person = Query::node();
-$relationship = Query::relationshipFrom()->withTypes(['ACTED_IN', 'DIRECTED']);
-$query = Query::new()
+$person = node();
+$relationship = relationshipFrom()->withTypes(['ACTED_IN', 'DIRECTED']);
+$query = query()
     ->match(
-        Query::node('Movie')
+        node('Movie')
             ->withProperties(['title' => 'Wall Street'])
             ->relationship($relationship, $person)
     )
@@ -138,11 +138,11 @@ $this->assertStringMatchesFormat("MATCH (:Movie {title: 'Wall Street'})<-[:ACTED
 ### Match on relationship type and use a variable
 
 ```php
-$actor = Query::node();
-$relationship = Query::relationshipFrom()->withTypes(['ACTED_IN']);
-$query = Query::new()
+$actor = node();
+$relationship = relationshipFrom()->withTypes(['ACTED_IN']);
+$query = query()
     ->match(
-        Query::node('Movie')
+        node('Movie')
             ->withProperties(['title' => 'Wall Street'])
             ->relationship($relationship, $actor)
     )
@@ -155,17 +155,19 @@ $this->assertStringMatchesFormat("MATCH (:Movie {title: 'Wall Street'})<-[%s:ACT
 ### Relationship types with uncommon characters
 
 ```php
-$charlie = Query::node('Person')->withProperties(['name' => 'Charlie Sheen']);
-$rob = Query::node('Person')->withProperties(['name' => 'Rob Reiner']);
+$charlie = node('Person')->withProperties(['name' => 'Charlie Sheen']);
+$rob = node('Person')->withProperties(['name' => 'Rob Reiner']);
 
-$query = Query::new()
+$query = query()
     ->match([$charlie, $rob])
     ->create(
-        Query::node()
+        node()
             ->withVariable($rob->getVariable())
             ->relationshipTo(
-                Query::node()->withVariable($charlie->getVariable()), 'TYPE INCLUDING A SPACE')
-        )
+                node()->withVariable($charlie->getVariable()),
+                'TYPE INCLUDING A SPACE'
+            )
+    )
     ->build();
 
 $this->assertStringMatchesFormat("MATCH (%s:Person {name: 'Charlie Sheen'}), (%s:Person {name: 'Rob Reiner'}) CREATE (%s)-[:`TYPE INCLUDING A SPACE`]->(%s)", $query);
@@ -174,15 +176,16 @@ $this->assertStringMatchesFormat("MATCH (%s:Person {name: 'Charlie Sheen'}), (%s
 ### Multiple relationships
 
 ```php
-$movie = Query::node();
-$director = Query::node();
+$movie = node();
+$director = node();
 
-$query = Query::new()
+$query = query()
     ->match(
-        Query::node()
+        node()
             ->withProperties(['name' => 'Charlie Sheen'])
             ->relationshipTo($movie, 'ACTED_IN')
-            ->relationshipFrom($director, 'DIRECTED'))
+            ->relationshipFrom($director, 'DIRECTED')
+    )
     ->returning([$movie->property('title'), $director->property('name')])
     ->build();
 
@@ -192,11 +195,11 @@ $this->assertStringMatchesFormat("MATCH ({name: 'Charlie Sheen'})-[:ACTED_IN]->(
 ### Variable length relationships
 
 ```php
-$movie = Query::node('Movie');
-$r = Query::relationshipUni()->addType('ACTED_IN')->withMinHops(1)->withMaxHops(3);
+$movie = node('Movie');
+$r = relationshipUni()->addType('ACTED_IN')->withMinHops(1)->withMaxHops(3);
 
-$query = Query::new()
-    ->match(Query::node()->withProperties(['name' => 'Charlie Sheen'])->relationship($r, $movie))
+$query = query()
+    ->match(node()->withProperties(['name' => 'Charlie Sheen'])->relationship($r, $movie))
     ->returning($movie->property('title'))
     ->build();
 
@@ -206,9 +209,9 @@ $this->assertStringMatchesFormat("MATCH ({name: 'Charlie Sheen'})-[:ACTED_IN*1..
 ### Named paths
 
 ```php
-$p = Query::node()->withProperties(['name' => 'Michael Douglas'])->relationshipTo(Query::node());
+$p = node()->withProperties(['name' => 'Michael Douglas'])->relationshipTo(node());
 
-$query = Query::new()
+$query = query()
     ->match($p)
     ->returning($p)
     ->build();

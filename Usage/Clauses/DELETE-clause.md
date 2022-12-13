@@ -20,11 +20,11 @@ Query::detachDelete(Pattern|StructuralType|(Pattern|StructuralType)[] $structure
 ### Delete a single node
 
 ```php
-$unknown = Query::node('Person')->withProperties([
-    'name' => 'UNKNOWN'
+$unknown = node('Person')->withProperties([
+    'name' => 'UNKNOWN',
 ]);
 
-$query = Query::new()
+$query = query()
     ->match($unknown)
     ->delete($unknown)
     ->build();
@@ -35,9 +35,9 @@ $this->assertStringMatchesFormat("MATCH (%s:Person {name: 'UNKNOWN'}) DELETE %s"
 ### Delete all nodes
 
 ```php
-$everything = Query::node();
+$everything = node();
 
-$query = Query::new()
+$query = query()
     ->match($everything)
     ->delete($everything)
     ->build();
@@ -48,9 +48,9 @@ $this->assertStringMatchesFormat("MATCH (%s) DELETE %s", $query);
 ### Delete all nodes and relationships
 
 ```php
-$everything = Query::node();
+$everything = node();
 
-$query = Query::new()
+$query = query()
     ->match($everything)
     ->delete($everything, true)
     ->build();
@@ -59,9 +59,9 @@ $this->assertStringMatchesFormat("MATCH (%s) DETACH DELETE %s", $query);
 ```
 
 ```php
-$everything = Query::node();
+$everything = node();
 
-$query = Query::new()
+$query = query()
     ->match($everything)
     ->detachDelete($everything)
     ->build();
@@ -72,10 +72,10 @@ $this->assertStringMatchesFormat("MATCH (%s) DETACH DELETE %s", $query);
 ### Delete multiple (independent) nodes
 
 ```php
-$persons = Query::node('Person');
-$animals = Query::node('Animal');
+$persons = node('Person');
+$animals = node('Animal');
 
-$query = Query::new()
+$query = query()
     ->match([$persons, $animals])
     ->delete([$persons, $animals])
     ->build();

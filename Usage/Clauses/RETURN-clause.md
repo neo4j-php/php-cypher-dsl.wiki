@@ -11,7 +11,7 @@ Query::returning(Alias|AnyType|mixed[]|bool|float|int|Pattern|string|(Alias|AnyT
 
 ## Relevant methods
 
-* **`addColumn(Alias|AnyType|mixed[]|bool|float|int|Pattern|string ...$columsn): self`** : Add one or more values to return.
+* **`addColumn(Alias|AnyType|mixed[]|bool|float|int|Pattern|string ...$columns): self`** : Add one or more values to return.
 * **`setDistinct(bool $distinct = true): self`** : Sets whether this query only return unique rows.
 
 ## Examples

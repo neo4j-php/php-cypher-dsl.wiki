@@ -14,89 +14,43 @@ Query::remove(Label|Property|(Label|Property)[] $expressions): Query
 
 ## Examples
 
-### Return nodes
+### Remove a property
 
 ```php
-$n = node()->withProperties(['name' => 'B']);
+$a = node()->withProperties(['name' => 'Andy']);
 $query = query()
-    ->match($n)
-    ->returning($n)
+    ->match($a)
+    ->remove($a->property('age'))
+    ->returning([$a->property('name'), $a->property('age')])
     ->build();
 
-$this->assertStringMatchesFormat("MATCH (%s {name: 'B'}) RETURN %s", $query);
+$this->assertStringMatchesFormat("MATCH (%s {name: 'Andy'}) REMOVE %s.age RETURN %s.name, %s.age", $query);
 ```
 
-### Return relationships
+### Remove a label from a node
 
 ```php
-$r = relationshipTo()->addType('KNOWS');
-$query = query()
-    ->match(node()->withProperties(['name' => 'A'])->relationship($r, node()))
-    ->returning($r)
-    ->build();
-
-$this->assertStringMatchesFormat("MATCH ({name: 'A'})-[%s:KNOWS]->() RETURN %s", $query);
-```
-
-### Return property
-
-```php
-$n = node()->withProperties(['name' => 'A']);
+$n = node()->withProperties(['name' => 'Peter']);
 $query = query()
     ->match($n)
+    ->remove($n->labeled('German'))
     ->returning($n->property('name'))
     ->build();
 
-$this->assertStringMatchesFormat("MATCH (%s {name: 'A'}) RETURN %s.name", $query);
+$this->assertStringMatchesFormat("MATCH (%s {name: 'Peter'}) REMOVE %s:German RETURN %s.name", $query);
 ```
 
-### Variable with uncommon characters
+### Remove multiple labels from a node
 
 ```php
-$n = node()->withVariable('This isn\'t a common variable name');
+$n = node()->withProperties(['name' => 'Peter']);
 $query = query()
     ->match($n)
-    ->where($n->property('name')->equals('A'))
-    ->returning($n->property('happy'))
+    ->remove($n->labeled('German', 'Swedish'))
+    ->returning($n->property('name'))
     ->build();
 
-$this->assertSame("MATCH (`This isn't a common variable name`) WHERE (`This isn't a common variable name`.name = 'A') RETURN `This isn't a common variable name`.happy", $query);
-```
-
-### Column alias
-
-```php
-$a = node()->withProperties(['name' => 'A']);
-$query = query()
-    ->match($a)
-    ->returning($a->property('age')->alias('SomethingTotallyDifferent'))
-    ->build();
-
-$this->assertStringMatchesFormat("MATCH (%s {name: 'A'}) RETURN %s.age AS SomethingTotallyDifferent", $query);
-```
-
-### Other expressions
-
-```php
-$a = node()->withProperties(['name' => 'A']);
-$query = query()
-    ->match($a)
-    ->returning([$a->property('age')->gt(30), "I'm a literal"])
-    ->build();
-
-$this->assertStringMatchesFormat("MATCH (%s {name: 'A'}) RETURN (%s.age > 30), 'I\\'m a literal'", $query);
-```
-
-### Unique results
-
-```php
-$b = node();
-$query = query()
-    ->match(node()->withProperties(['name' => 'A'])->relationshipTo($b))
-    ->returning($b, true)
-    ->build();
-
-$this->assertStringMatchesFormat("MATCH ({name: 'A'})-->(%s) RETURN DISTINCT %s", $query);
+$this->assertStringMatchesFormat("MATCH (%s {name: 'Peter'}) REMOVE %s:German:Swedish RETURN %s.name", $query);
 ```
 
 ## External links

@@ -1,26 +1,22 @@
-The `WHERE` clause accepts an expression that must be satisfied.
-
-# Examples
+The [`WHERE`](https://neo4j.com/docs/cypher-manual/current/clauses/where/) clause adds constraints to the patterns in a `MATCH` or `OPTIONAL MATCH` clause or filters the results of a `WITH` clause.
 
 ```php
-$expression = Query::variable("n")->gte(Query::literal(10));
-
-$statement = Query::new()
-	->where($expression)
-	->build();
-
-$this->assertSame("WHERE (n >= 10)", $statement);
+Query::where(bool|BooleanType|(bool|BooleanType)[] $expressions, string $operator = WhereClause::AND): Query
 ```
 
-```php
-$variable = Query::variable("n");
+## Parameters
 
-$exists = new Exists((new MatchClause())->addPattern(Query::node()->named($variable)));
-$expression = $exists->and($variable->gte(Query::literal(10)));
+* **`$expressions`** : A boolean expression to evaluate, or a non-empty list of boolean expression to evaluate.
+* **`$operator`** : The operator with which to unify the given expressions, should be either WhereClause::OR, WhereClause::AND or WhereClause::XOR.
 
-$statement = Query::new()
-	->where($expression)
-	->build();
+## Relevant methods
 
-$this->assertSame("WHERE (EXISTS { MATCH (n) } AND (n >= 10))", $statement);
-```
+* **`addExpression(bool|BooleanType $expression, string $operator): self`** : Add an expression to the `WHERE` clause, potentially unified with the existing clause using `$operator`.
+
+## Examples
+
+TODO
+
+## External links
+
+* [Corresponding documentation on Neo4j.com](https://neo4j.com/docs/cypher-manual/current/clauses/where/)

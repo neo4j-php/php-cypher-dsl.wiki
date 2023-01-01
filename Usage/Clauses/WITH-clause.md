@@ -12,10 +12,6 @@ Query::with(Alias|AnyType|bool|float|int|mixed[]|Pattern|string|(Alias|AnyType|b
 
 * **`addEntry(Alias|Pattern|string|Variable ...$entries): self`** : Add one or more new entries to the `WITH` clause.
 
-## Examples
-
-TODO
-
 ## External links
 
 * [Corresponding documentation on Neo4j.com](https://neo4j.com/docs/cypher-manual/current/clauses/with/)

@@ -15,7 +15,31 @@ Query::where(bool|BooleanType|(bool|BooleanType)[] $expressions, string $operato
 
 ## Examples
 
-TODO
+### Boolean operations
+
+```php
+$n = node('Person');
+$query = query()
+    ->match($n)
+    ->where($n->property('name')->equals('Peter'))
+    ->returning($n)
+    ->build();
+
+$this->assertStringMatchesFormat("MATCH (%s:Person) WHERE (%s.name = 'Peter') RETURN %s", $query);
+```
+
+### Filter on node label
+
+```php
+$n = node();
+$query = query()
+    ->match($n)
+    ->where($n->labeled('Person'))
+    ->returning($n)
+    ->build();
+
+$this->assertStringMatchesFormat("MATCH (%s) WHERE %s:Person RETURN %s", $query);
+```
 
 ## External links
 

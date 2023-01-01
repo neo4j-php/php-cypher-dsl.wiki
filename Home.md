@@ -22,7 +22,6 @@ This manual is written for people interested in creating Cypher queries via PHP.
         1. [WHERE](WHERE-clause)
         1. [WITH](WITH-clause)
         1. [Raw clause](RAW-clause)
-    1. [Combining clauses](Combining-clauses)
     1. [Expressions](Expressions)
     1. [Procedures](Procedures)
     1. [Literals](Literals)

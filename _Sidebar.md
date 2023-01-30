@@ -1,6 +1,6 @@
 1. [Installation](Installation)
 1. Usage
-    1. [Clauses](Clauses)
+    1. Clauses
         1. [CALL {} (subquery)](CALL-{}-(subquery)-clause)
         1. [CALL procedure](CALL-procedure-clause)
         1. [CREATE](CREATE-clause)

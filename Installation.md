@@ -1,6 +1,6 @@
 # Requirements
 
-`php-cypher-dsl` requires PHP 7.4 or greater; using the latest version of PHP is highly recommended.
+`php-cypher-dsl` requires PHP 8.1 or greater; using the latest version of PHP is highly recommended.
 
 # Installation through Composer
 

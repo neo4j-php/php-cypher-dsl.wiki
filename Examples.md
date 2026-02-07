@@ -1,4 +1,4 @@
-The examples below are written in PHP 7.4. The examples below are copies of the queries you will find in the Neo4j browser after running `:play movies`.
+The examples below are written in PHP 8.1. The examples below are copies of the queries you will find in the Neo4j browser after running `:play movies`.
 
 To match and return all movies, build your statement like this:
 
